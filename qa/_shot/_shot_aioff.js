@@ -4,7 +4,29 @@
    截图前轮询到连续两次几何读数相同 —— 固定 sleep 在 headless 下不可靠（帧被节流）。 */
 const path = require('path'), { spawn } = require('child_process');
 const http = require('http'), ws = require('ws'), fs = require('fs');
-const EXE = 'C:/Users/dengyunlong/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe';
+function __resolveExe(){
+  const fs2=require('fs'), path2=require('path'), os2=require('os');
+  if(process.env.CHROME_EXE && fs2.existsSync(process.env.CHROME_EXE)) return process.env.CHROME_EXE;
+  const cands=[];
+  const caches=[path2.join(os2.homedir(),'Library/Caches/ms-playwright'),
+                path2.join(os2.homedir(),'.cache/ms-playwright'),
+                path2.join(os2.homedir(),'AppData/Local/ms-playwright')];
+  for(const c of caches){
+    if(!fs2.existsSync(c)) continue;
+    for(const d of fs2.readdirSync(c)){
+      if(!d.startsWith('chromium_headless_shell')) continue;
+      cands.push(path2.join(c,d,'chrome-mac','headless_shell'),
+                 path2.join(c,d,'chrome-win','chrome-headless-shell.exe'),
+                 path2.join(c,d,'chrome-linux','headless_shell'));
+    }
+  }
+  cands.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+             '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+             'C:/Program Files/Google/Chrome/Application/chrome.exe');
+  for(const p of cands){ try{ if(fs2.existsSync(p)) return p; }catch(e){} }
+  throw new Error('找不到可用浏览器，请设置 CHROME_EXE 环境变量');
+}
+const EXE = __resolveExe();
 const FILE = path.resolve(__dirname, '..', '评测平台Demo.html');
 const PORT = 9860 + Math.floor(Math.random() * 50);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
