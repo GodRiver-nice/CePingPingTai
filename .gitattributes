@@ -1,0 +1,6 @@
+# 主文件必须保持原样：全文 CRLF，自查脚本按 CRLF 计数
+评测平台Demo.html -text
+# 其余文本文件统一 LF
+*.md   text eol=lf
+*.js   text eol=lf
+*.json text eol=lf

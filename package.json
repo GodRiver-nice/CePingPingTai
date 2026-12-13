@@ -1,0 +1,14 @@
+{
+  "name": "general-evaluation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面向产品经理的多对象对比评测平台 - 单文件纯前端交互演示",
+  "scripts": {
+    "prep": "node qa/gen_cols0.js",
+    "test": "node qa/gen_cols0.js && node qa/selfcheck.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "ws": "^8.23.0"
+  }
+}
